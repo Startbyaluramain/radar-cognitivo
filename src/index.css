@@ -1,0 +1,176 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Bai Jamjuree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-start-red: #f80000;
+  --color-start-blue: #31b1ff;
+  --color-start-yellow: #ffcd40;
+  --color-start-black: #1e1d1d;
+  --color-start-offwhite: #f4f4f4;
+  --color-start-pink: #ff61fe;
+  --color-start-purple: #ce66ff;
+  --color-start-neon: #c8ff00;
+
+  /* Variantes de acessibilidade sobre Off-White (#f4f4f4) */
+  --color-start-red-light: #e20000;
+  --color-start-blue-light: #2076aa;
+  --color-start-pink-light: #bc26a0;
+  --color-start-purple-light: #9a4cbf;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #f4f4f4;
+    color: #1e1d1d;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  html.dark body {
+    background-color: #141313;
+    color: #f4f4f4;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Textura técnica discreta (HUD grid) da Identidade Visual Start EM 2.0 */
+.hud-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(30, 29, 29, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 29, 29, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.hud-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(244, 244, 244, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 244, 244, 0.055) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Gradientes oficiais Start by Alura EM 2.0 */
+.start-em-strip {
+  background: linear-gradient(90deg, #f80000 0%, #ce66ff 35%, #31b1ff 70%, #c8ff00 100%);
+}
+
+.start-em-gradient-blue {
+  background: linear-gradient(90deg, #31b1ff 0%, #50deff 100%);
+}
+
+.start-em-gradient-violet {
+  background: linear-gradient(90deg, #ce66ff 0%, #31b1ff 100%);
+}
+
+.start-em-gradient-neon {
+  background: linear-gradient(90deg, #ce66ff 0%, #c8ff00 100%);
+}
+
+/* ===================================================================== */
+/* MODO DE ALTO CONTRASTE (ACESSIBILIDADE WCAG AAA)                      */
+/* ===================================================================== */
+html.high-contrast:not(.dark) body,
+html.high-contrast:not(.dark) #root > div {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  background-image: none !important;
+}
+
+html.high-contrast:not(.dark) header {
+  background-color: #ffffff !important;
+  border-bottom: 2px solid #000000 !important;
+}
+
+html.high-contrast:not(.dark) .bg-white,
+html.high-contrast:not(.dark) [class*="bg-[#f4f4f4]"] {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+html.high-contrast:not(.dark) [class*="border-"] {
+  border-color: #000000 !important;
+}
+
+html.high-contrast:not(.dark) [class*="text-[#1e1d1d]"],
+html.high-contrast:not(.dark) [class*="text-[#2076aa]"],
+html.high-contrast:not(.dark) [class*="text-[#9a4cbf]"] {
+  color: #000000 !important;
+}
+
+html.high-contrast:not(.dark) [class*="bg-[#1e1d1d]"] {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.high-contrast:not(.dark) [class*="bg-[#1e1d1d]"] * {
+  border-color: #ffffff;
+}
+
+html.high-contrast.dark body,
+html.high-contrast.dark #root > div {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  background-image: none !important;
+}
+
+html.high-contrast.dark header {
+  background-color: #000000 !important;
+  border-bottom: 2px solid #ffffff !important;
+}
+
+html.high-contrast.dark .bg-white,
+html.high-contrast.dark [class*="bg-[#1e1d1d]"],
+html.high-contrast.dark [class*="bg-[#242323]"],
+html.high-contrast.dark [class*="bg-[#161515]"] {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.high-contrast.dark [class*="border-"] {
+  border-color: #ffffff !important;
+}
+
+html.high-contrast.dark [class*="text-[#f4f4f4]"],
+html.high-contrast.dark [class*="text-[#1e1d1d]"] {
+  color: #ffffff !important;
+}
+
+html.high-contrast.dark [class*="bg-[#31b1ff]"],
+html.high-contrast.dark [class*="bg-[#ffcd40]"],
+html.high-contrast.dark [class*="bg-[#c8ff00]"] {
+  color: #000000 !important;
+}
+
+html.high-contrast.dark [class*="bg-[#31b1ff]"] *,
+html.high-contrast.dark [class*="bg-[#ffcd40]"] *,
+html.high-contrast.dark [class*="bg-[#c8ff00]"] * {
+  color: #000000 !important;
+}
+
+html.high-contrast button:focus-visible,
+html.high-contrast input:focus-visible,
+html.high-contrast a:focus-visible {
+  outline: 3px solid #ffff00 !important;
+  outline-offset: 2px !important;
+}
+
+html.high-contrast:not(.dark) button:focus-visible,
+html.high-contrast:not(.dark) input:focus-visible,
+html.high-contrast:not(.dark) a:focus-visible {
+  outline: 3px solid #000000 !important;
+  outline-offset: 2px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
