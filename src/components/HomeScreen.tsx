@@ -131,7 +131,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 Link · Trix · Node
               </span>
               <span className="font-display text-sm font-bold uppercase tracking-wider text-[#c8ff00]">
-                Start EM 2.0
+                Start By Alura
               </span>
             </div>
           </div>
